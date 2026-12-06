@@ -4,7 +4,10 @@ import { Audio } from './engine/audio'
 import { I18n, resolveLocale } from './engine/i18n'
 import { Input } from './engine/input'
 import { GameLoop } from './engine/loop'
+import { initPhysics } from './engine/physics'
+import { Renderer, suggestQuality } from './engine/renderer'
 import { SAVE_KEY, SaveStore } from './engine/save'
+import { Game } from './game/game'
 import { FarawayUi } from './ui/faraway'
 import { TouchControls } from './ui/touch'
 
@@ -23,10 +26,8 @@ async function boot(): Promise<void> {
   ui.setName(save.data.name)
   ui.setProgress(save.data.stars.length)
 
-  const [{ Game }, { Renderer, suggestQuality }, physics] = await Promise.all([
-    import('./game/game'), import('./engine/renderer'), import('./engine/physics'), document.fonts.ready,
-  ])
-  await physics.initPhysics()
+  await document.fonts.ready
+  await initPhysics()
   const requested = new URLSearchParams(location.search).get('q')
   const quality = requested === 'low' || requested === 'medium' || requested === 'high' ? requested : (save.data.quality || suggestQuality())
   const renderer = new Renderer(canvas, quality)
