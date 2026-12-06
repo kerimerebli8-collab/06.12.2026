@@ -8,6 +8,7 @@ import { initPhysics } from './engine/physics'
 import { Renderer, suggestQuality } from './engine/renderer'
 import { SAVE_KEY, SaveStore } from './engine/save'
 import { Game } from './game/game'
+import { Room } from './net/room'
 import { FarawayUi } from './ui/faraway'
 import { TouchControls } from './ui/touch'
 
@@ -23,6 +24,9 @@ async function boot(): Promise<void> {
   const audio = new Audio()
   audio.setVolumes(save.data.musicVolume, save.data.sfxVolume, save.data.muted)
   const ui = new FarawayUi(root, () => start(), () => resume(), () => pause())
+  const room = new Room()
+  room.onStatus = (status) => ui.setRoomStatus(status, room.count)
+  ui.setRoomStatus(room.status, room.count)
   ui.setName(save.data.name)
   ui.setProgress(save.data.stars.length)
 
@@ -46,6 +50,7 @@ async function boot(): Promise<void> {
     audio.unlock()
     audio.startMusic()
     game.start()
+    void room.start()
     ui.showHud()
     loop.resetAccumulator()
     input.lockPointer()
@@ -66,6 +71,8 @@ async function boot(): Promise<void> {
   }
   function toTitle(): void {
     game.toTitle()
+    room.stop()
+    game.social.setRemotes([])
     input.unlockPointer()
     ui.showTitle()
   }
@@ -95,6 +102,10 @@ async function boot(): Promise<void> {
       ui.frame(frameSeconds)
       loop.paused = game.mode === 'paused'
       game.render(alpha, frameSeconds)
+      game.social.setRemotes(room.remotes())
+      if (room.online) ui.setRoomStatus('online', room.count)
+      const moving = game.mode === 'playing' && game.player.velocity.lengthSq() > 0.04
+      if (game.mode === 'playing') room.sendPose(game.player.feet.x, game.player.feet.z, game.player.yaw, moving)
       input.endFrame()
     },
   })

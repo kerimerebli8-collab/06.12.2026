@@ -24,7 +24,7 @@ export class FarawayUi {
   constructor(root: HTMLElement, private readonly onPlay: () => void, private readonly onResume: () => void, private readonly onPause: () => void) {
     this.root = root
     this.root.innerHTML = `
-      <header class="faraway-hud" aria-live="polite"><div class="faraway-brand">FARAWAY</div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause" aria-label="Fasilə">Ⅱ</button></header>
+      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause" aria-label="Fasilə">Ⅱ</button></header>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
       <div class="faraway-talk" aria-live="polite"><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
@@ -44,6 +44,17 @@ export class FarawayUi {
   get name(): string { return this.root.querySelector<HTMLInputElement>('#faraway-name')!.value.trim().replace(/[{}\u0000-\u001f]/g, '').slice(0, 12) }
   setName(name: string): void { this.root.querySelector<HTMLInputElement>('#faraway-name')!.value = name }
   setProgress(count: number): void { this.root.querySelector('.faraway-stars')!.textContent = String(count) }
+  setRoomStatus(status: 'idle' | 'connecting' | 'online' | 'full' | 'solo', count: number): void {
+    const labels = {
+      idle: 'Tək oyun',
+      connecting: 'Birləşilir...',
+      online: count > 1 ? `Onlayn · ${count} səyahətçi` : 'Onlayn · 1 səyahətçi',
+      full: 'Təpə doludur',
+      solo: 'Tək oyun',
+    }
+    const el = this.root.querySelector<HTMLElement>('.faraway-online')
+    if (el) el.textContent = labels[status]
+  }
   setBoot(): void { this.mode = 'boot'; this.root.querySelector('.faraway-screen')?.classList.add('is-visible') }
   showTitle(): void { this.mode = 'title'; this.talking = false; this.toggleScreens(); this.root.querySelector<HTMLInputElement>('#faraway-name')!.focus({ preventScroll: true }) }
   showHud(): void { this.mode = 'hud'; this.toggleScreens() }

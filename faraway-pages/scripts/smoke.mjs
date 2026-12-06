@@ -44,6 +44,14 @@ try {
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => window.__game?.game?.mode === 'paused')
   await page.waitForSelector('.faraway-pause.is-visible')
+  const pauseBounds = await page.locator('.faraway-pause .faraway-title-card').boundingBox()
+  if (!pauseBounds) throw new Error('Faraway pause card is missing')
+  const viewport = page.viewportSize()
+  const pauseCenterX = pauseBounds.x + pauseBounds.width / 2
+  const pauseCenterY = pauseBounds.y + pauseBounds.height / 2
+  if (Math.abs(pauseCenterX - viewport.width / 2) > 3 || Math.abs(pauseCenterY - viewport.height / 2) > 3) {
+    throw new Error(`Faraway pause card is not centered (${pauseCenterX.toFixed(1)}, ${pauseCenterY.toFixed(1)})`)
+  }
   await page.screenshot({ path: `${out}/03-faraway-pause.png` })
   await page.locator('.faraway-continue').click()
   await page.waitForFunction(() => window.__game?.game?.mode === 'playing')

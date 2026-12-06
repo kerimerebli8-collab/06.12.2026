@@ -2,6 +2,7 @@
 .faraway-hud { position: absolute; inset: 22px 24px auto; display: none; align-items: flex-start; justify-content: space-between; pointer-events: none; color: #fff7e7; text-shadow: 0 2px 8px #1e2541a8; }
 .faraway-hud.is-visible { display:flex; }
 .faraway-brand { font-size: 12px; letter-spacing: .27em; font-weight: 800; }
+.faraway-online { margin-top: 5px; font-size: 10px; letter-spacing: .08em; color: #dce9d4; opacity: .88; }
 .faraway-progress { padding: 8px 12px; background: #17233573; border: 1px solid #ffffff31; border-radius: 24px; font-size: 13px; letter-spacing: .04em; }
 .faraway-stars { color: #f6d585; font-weight: 800; }
 .faraway-pause { border: 1px solid #ffffff50; background: #17233566; color: white; border-radius: 50%; width: 38px; height: 38px; pointer-events: auto; cursor: pointer; font-size: 16px; }
@@ -17,6 +18,32 @@
 .faraway-title button,.faraway-next { padding:12px 22px; border:1px solid #f6e7c988; border-radius:8px 18px; background:#e5c88e; color:#263b3e; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
 .faraway-controls { color:#dfd4c3; opacity:.82; margin:20px 0 0; font-size:11px; line-height:1.6; }
 .faraway-pause .faraway-title-card { width:min(360px,92vw); }
+.faraway-pause.faraway-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  overflow: auto;
+}
+.faraway-pause.faraway-screen.is-visible { display: grid; }
+.faraway-pause.faraway-screen .faraway-title-card {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  width: min(360px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
 .faraway-pause h2 { font-size:34px; margin:8px 0 24px; }
 .faraway-pause .faraway-title-button { display:block; margin:12px auto 0; color:#f5ebda; background:#263b3e; }
 .faraway-focus { position:absolute; display:none; left:50%; bottom:13%; transform:translateX(-50%); border:1px solid #fff1d594; background:#17333bcd; color:#fff7e7; border-radius:22px; padding:12px 20px; font:inherit; font-size:13px; cursor:pointer; pointer-events:auto; text-shadow:0 1px 3px #000; }
