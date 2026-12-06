@@ -1,0 +1,147 @@
+# Terminal Full Output
+# Terminal: faraway
+# Command: find /tmp/faraway-showcase/faraway -maxdepth 4 -type f | sed -n '1,180p'; echo '--- package ---'; cat /tmp/faraway-showcase/faraway/package.json; echo '--- source dirs ---'; find /tmp/faraway-showcase/faraway -maxdepth 3 -type d | head -80
+# PID: 409
+# Timestamp: 2026-12-06_08-15-08.692000
+# Original Length: 6256 characters
+# ----------------------------------------
+
+ubuntu@sandbox:~/faraway3$ find /tmp/faraway-showcase/faraway -maxdepth 4 -type f | sed -n '1,180p'; echo '--- package ---'; cat /tmp/faraway-showcase/faraway/package.json; echo '--- source dirs ---'; find /tmp/faraway-showcase/faraway -maxdepth 3 -type d | head -80
+/tmp/faraway-showcase/faraway/.gitignore
+/tmp/faraway-showcase/faraway/.manus-starter-init.json
+/tmp/faraway-showcase/faraway/README.md
+/tmp/faraway-showcase/faraway/index.html
+/tmp/faraway-showcase/faraway/manus-auth.d.ts
+/tmp/faraway-showcase/faraway/manus-auth.js
+/tmp/faraway-showcase/faraway/multiplayer/config.json
+/tmp/faraway-showcase/faraway/package.json
+/tmp/faraway-showcase/faraway/pnpm-lock.yaml
+/tmp/faraway-showcase/faraway/public/fonts/Figtree-OFL.txt
+/tmp/faraway-showcase/faraway/public/fonts/Figtree-VF.subset.woff2
+/tmp/faraway-showcase/faraway/public/fonts/NotoSansSC-OFL.txt
+/tmp/faraway-showcase/faraway/public/fonts/NotoSansSC-VF.subset.woff2
+/tmp/faraway-showcase/faraway/public/fonts/Sora-OFL.txt
+/tmp/faraway-showcase/faraway/public/fonts/Sora-VF.subset.woff2
+/tmp/faraway-showcase/faraway/room-server/package-lock.json
+/tmp/faraway-showcase/faraway/room-server/package.json
+/tmp/faraway-showcase/faraway/room-server/room.test.mjs
+/tmp/faraway-showcase/faraway/room-server/server.mjs
+/tmp/faraway-showcase/faraway/scripts/check-size.mjs
+/tmp/faraway-showcase/faraway/scripts/multiplayer-descriptor.d.mts
+/tmp/faraway-showcase/faraway/scripts/multiplayer-descriptor.mjs
+/tmp/faraway-showcase/faraway/scripts/room-e2e.mjs
+/tmp/faraway-showcase/faraway/scripts/shot.mjs
+/tmp/faraway-showcase/faraway/scripts/smoke.mjs
+/tmp/faraway-showcase/faraway/server/0000_initial_users.sql
+/tmp/faraway-showcase/faraway/server/0001_notes.sql
+/tmp/faraway-showcase/faraway/server/Dockerfile
+/tmp/faraway-showcase/faraway/server/app.mjs
+/tmp/faraway-showcase/faraway/server/index.mjs
+/tmp/faraway-showcase/faraway/server/migrate.mjs
+/tmp/faraway-showcase/faraway/server/notes.mjs
+/tmp/faraway-showcase/faraway/server/package-lock.json
+/tmp/faraway-showcase/faraway/server/package.json
+/tmp/faraway-showcase/faraway/server/routers.mjs
+/tmp/faraway-showcase/faraway/server/webdev-adapter.mjs
+/tmp/faraway-showcase/faraway/src/engine/assets.ts
+/tmp/faraway-showcase/faraway/src/engine/audio.ts
+/tmp/faraway-showcase/faraway/src/engine/i18n.ts
+/tmp/faraway-showcase/faraway/src/engine/input.ts
+/tmp/faraway-showcase/faraway/src/engine/loop.ts
+/tmp/faraway-showcase/faraway/src/engine/physics.ts
+/tmp/faraway-showcase/faraway/src/engine/renderer.ts
+/tmp/faraway-showcase/faraway/src/engine/save.ts
+/tmp/faraway-showcase/faraway/src/game/ambience.ts
+/tmp/faraway-showcase/faraway/src/game/clouds/clouds.ts
+/tmp/faraway-showcase/faraway/src/game/clouds/noise3d.ts
+/tmp/faraway-showcase/faraway/src/game/clouds/shaders.ts
+/tmp/faraway-showcase/faraway/src/game/clouds/weather.ts
+/tmp/faraway-showcase/faraway/src/game/config.ts
+/tmp/faraway-showcase/faraway/src/game/critter.ts
+/tmp/faraway-showcase/faraway/src/game/drift.ts
+/tmp/faraway-showcase/faraway/src/game/encounters.ts
+/tmp/faraway-showcase/faraway/src/game/flyers.ts
+/tmp/faraway-showcase/faraway/src/game/fox.ts
+/tmp/faraway-showcase/faraway/src/game/game.ts
+/tmp/faraway-showcase/faraway/src/game/glsl.ts
+/tmp/faraway-showcase/faraway/src/game/grass.ts
+/tmp/faraway-showcase/faraway/src/game/noise.ts
+/tmp/faraway-showcase/faraway/src/game/pipeline.ts
+/tmp/faraway-showcase/faraway/src/game/player.ts
+/tmp/faraway-showcase/faraway/src/game/props.ts
+/tmp/faraway-showcase/faraway/src/game/ribbon.ts
+/tmp/faraway-showcase/faraway/src/game/rocks.ts
+/tmp/faraway-showcase/faraway/src/game/ruin.ts
+/tmp/faraway-showcase/faraway/src/game/shoebill.ts
+/tmp/faraway-showcase/faraway/src/game/social.ts
+/tmp/faraway-showcase/faraway/src/game/story.ts
+/tmp/faraway-showcase/faraway/src/game/tapir.ts
+/tmp/faraway-showcase/faraway/src/game/terrain.ts
+/tmp/faraway-showcase/faraway/src/game/trample.ts
+/tmp/faraway-showcase/faraway/src/game/wind.ts
+/tmp/faraway-showcase/faraway/src/i18n/en.json
+/tmp/faraway-showcase/faraway/src/i18n/zh-CN.json
+/tmp/faraway-showcase/faraway/src/main.ts
+/tmp/faraway-showcase/faraway/src/net/notes.ts
+/tmp/faraway-showcase/faraway/src/net/room.ts
+/tmp/faraway-showcase/faraway/src/styles/main.css
+/tmp/faraway-showcase/faraway/src/ui/notepad.ts
+/tmp/faraway-showcase/faraway/src/ui/touch.ts
+/tmp/faraway-showcase/faraway/src/ui/ui.ts
+/tmp/faraway-showcase/faraway/template.json
+/tmp/faraway-showcase/faraway/tests/guardian.test.ts
+/tmp/faraway-showcase/faraway/tests/i18n.test.ts
+/tmp/faraway-showcase/faraway/tests/life.test.ts
+/tmp/faraway-showcase/faraway/tests/name.test.ts
+/tmp/faraway-showcase/faraway/tests/preview.test.mjs
+/tmp/faraway-showcase/faraway/tests/save.test.ts
+/tmp/faraway-showcase/faraway/tests/story.test.ts
+/tmp/faraway-showcase/faraway/tsconfig.json
+/tmp/faraway-showcase/faraway/vite.config.ts
+--- package ---
+{
+  "name": "skyruin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-size.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.186.1",
+    "@trpc/client": "^11.6.0",
+    "superjson": "^1.13.3"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.2"
+  },
+  "packageManager": "pnpm@10.18.0"
+}
+--- source dirs ---
+/tmp/faraway-showcase/faraway
+/tmp/faraway-showcase/faraway/multiplayer
+/tmp/faraway-showcase/faraway/public
+/tmp/faraway-showcase/faraway/public/fonts
+/tmp/faraway-showcase/faraway/room-server
+/tmp/faraway-showcase/faraway/scripts
+/tmp/faraway-showcase/faraway/server
+/tmp/faraway-showcase/faraway/src
+/tmp/faraway-showcase/faraway/src/engine
+/tmp/faraway-showcase/faraway/src/game
+/tmp/faraway-showcase/faraway/src/game/clouds
+/tmp/faraway-showcase/faraway/src/i18n
+/tmp/faraway-showcase/faraway/src/net
+/tmp/faraway-showcase/faraway/src/styles
+/tmp/faraway-showcase/faraway/src/ui
+/tmp/faraway-showcase/faraway/tests
+ubuntu@sandbox:~/faraway3$ 

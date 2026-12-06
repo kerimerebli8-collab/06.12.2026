@@ -1,0 +1,17 @@
+{
+  "name": "faraway-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "远方 · Faraway: the shared-hill room (one room, 8 seats, silhouettes and likes).",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test room.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

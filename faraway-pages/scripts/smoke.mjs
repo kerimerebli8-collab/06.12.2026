@@ -1,0 +1,55 @@
+import { spawn } from 'node:child_process'
+import { mkdirSync } from 'node:fs'
+import { chromium } from 'playwright'
+
+const port = 4300 + Math.floor(Math.random() * 500)
+const url = `http://127.0.0.1:${port}/`
+const out = process.env.SHOTS_DIR ?? 'shots'
+mkdirSync(out, { recursive: true })
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore' })
+let browser
+const errors = []
+function cleanup() { try { server.kill('SIGTERM') } catch {} }
+async function fail(msg) { console.error(`smoke: FAIL — ${msg}`); await browser?.close().catch(() => {}); cleanup(); process.exit(1) }
+async function openGame() {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'az-Latn-AZ' })
+  const page = await context.newPage()
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', e => errors.push(String(e)))
+  page.on('response', r => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url()}`))
+  await page.goto(url)
+  await page.waitForSelector('.faraway-title.is-visible', { timeout: 30_000 })
+  if (!(await page.locator('.faraway-title h1').innerText()).includes('FARAWAY')) throw new Error('Faraway title missing')
+  if (!(await page.locator('.faraway-start').innerText()).includes('Təpəyə')) throw new Error('Azerbaijani start label missing')
+  return { context, page }
+}
+try {
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(url)).ok) break } catch {} await new Promise(r => setTimeout(r, 250)) }
+  browser = await chromium.launch({ args: ['--ignore-gpu-blocklist'] }).catch(async () => {
+    try { return await chromium.launch({ args: ['--ignore-gpu-blocklist'], channel: 'chrome' }) }
+    catch { return chromium.launch({ args: ['--ignore-gpu-blocklist'], executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' }) }
+  })
+  const { context, page } = await openGame()
+  await page.screenshot({ path: `${out}/01-faraway-title.png` })
+  await page.locator('#faraway-name').fill('Sınaqçı')
+  await page.locator('.faraway-start').click()
+  await page.waitForFunction(() => window.__game?.game?.mode === 'playing')
+  await page.waitForSelector('.faraway-hud.is-visible')
+  const before = await page.evaluate(() => { const p = window.__game.game.player.feet; return { x: p.x, z: p.z } })
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(1600); await page.keyboard.up('KeyW')
+  const after = await page.evaluate(() => { const p = window.__game.game.player.feet; return { x: p.x, z: p.z } })
+  const moved = Math.hypot(after.x - before.x, after.z - before.z)
+  if (moved < 0.3) throw new Error(`Faraway player did not move (${moved.toFixed(2)}m)`)
+  await page.screenshot({ path: `${out}/02-faraway-play.png` })
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => window.__game?.game?.mode === 'paused')
+  await page.waitForSelector('.faraway-pause.is-visible')
+  await page.screenshot({ path: `${out}/03-faraway-pause.png` })
+  await page.locator('.faraway-continue').click()
+  await page.waitForFunction(() => window.__game?.game?.mode === 'playing')
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('faraway3.save')))
+  if (saved?.name !== 'Sınaqçı' || saved?.locale !== 'az' || !Array.isArray(saved?.stars)) throw new Error('Faraway local story save was not persisted')
+  if (errors.length) throw new Error(`browser errors:\n  ${errors.join('\n  ')}`)
+  await context.close(); await browser.close(); cleanup()
+  console.log(`smoke: OK — player moved ${moved.toFixed(1)} m; Azerbaijani title, pause/resume and local progress save verified; screenshots in ${out}/`)
+} catch (err) { await fail(err?.message ?? String(err)) }
