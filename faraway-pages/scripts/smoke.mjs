@@ -19,8 +19,8 @@ async function openGame() {
   page.on('response', r => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url()}`))
   await page.goto(url)
   await page.waitForSelector('.faraway-title.is-visible', { timeout: 30_000 })
-  if (!(await page.locator('.faraway-title h1').innerText()).includes('FARAWAY')) throw new Error('Faraway title missing')
-  if (!(await page.locator('.faraway-start').innerText()).includes('Təpəyə')) throw new Error('Azerbaijani start label missing')
+  if (!(await page.locator('.faraway-title svg').count())) throw new Error('Animated entry illustration missing')
+  if (!(await page.locator('.faraway-start').inputValue()).includes('Təpəyə')) throw new Error('Azerbaijani start label missing')
   return { context, page }
 }
 try {
@@ -32,6 +32,12 @@ try {
   const { context, page } = await openGame()
   await page.screenshot({ path: `${out}/01-faraway-title.png` })
   await page.locator('#faraway-name').fill('Sınaqçı')
+  await page.locator('#faraway-email').fill('not-an-email')
+  await page.locator('#subscribe').check()
+  await page.waitForTimeout(5000)
+  await page.locator('.faraway-start').click()
+  if (await page.evaluate(() => window.__game.game.mode !== 'title')) throw new Error('Entry form accepted an invalid email')
+  await page.locator('#faraway-email').fill('traveller@example.com')
   await page.locator('.faraway-start').click()
   await page.waitForFunction(() => window.__game?.game?.mode === 'playing')
   await page.waitForSelector('.faraway-hud.is-visible')
@@ -56,8 +62,8 @@ try {
   await page.locator('.faraway-continue').click()
   await page.waitForFunction(() => window.__game?.game?.mode === 'playing')
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('faraway3.save')))
-  if (saved?.name !== 'Sınaqçı' || saved?.locale !== 'az' || !Array.isArray(saved?.stars)) throw new Error('Faraway local story save was not persisted')
+  if (saved?.name !== 'Sınaqçı' || saved?.email || saved?.locale !== 'az' || !Array.isArray(saved?.stars)) throw new Error('Faraway local story save was not persisted correctly')
   if (errors.length) throw new Error(`browser errors:\n  ${errors.join('\n  ')}`)
   await context.close(); await browser.close(); cleanup()
-  console.log(`smoke: OK — player moved ${moved.toFixed(1)} m; Azerbaijani title, pause/resume and local progress save verified; screenshots in ${out}/`)
+  console.log(`smoke: OK — animated entry form, player movement, pause/resume and local progress save verified; screenshots in ${out}/`)
 } catch (err) { await fail(err?.message ?? String(err)) }

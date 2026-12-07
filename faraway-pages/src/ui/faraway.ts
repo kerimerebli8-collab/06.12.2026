@@ -1,4 +1,7 @@
 import type { Line, Target } from '../game/story'
+import '../styles/entry-form.css'
+import entryFormMarkup from './entry-form.html?raw'
+import { mountEntryAnimation } from './entry-animation.js'
 
 const TARGETS: Record<Target, string> = {
   plane: 'təyyarə', hat: 'daş şəkli', sprout: 'zoğ', fox: 'tülkü', rose: 'qızılgül',
@@ -28,17 +31,16 @@ export class FarawayUi {
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
       <div class="faraway-talk" aria-live="polite"><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
-      <section class="faraway-screen faraway-title"><div class="faraway-title-card"><p class="faraway-overline">SƏSSİZ KƏŞFİYYAT OYUNU</p><h1>FARAWAY</h1><p class="faraway-subtitle">Bulud dənizinin üstündəki təpədə zaman yavaşlayır.</p><label class="faraway-name-label" for="faraway-name">Səyahətçinin adı</label><input id="faraway-name" maxlength="12" autocomplete="nickname" placeholder="Adın"/><button class="faraway-start">Təpəyə qalx</button><p class="faraway-controls">W A S D — gəzmək · Siçan — baxmaq · E — söhbət · Esc — fasilə</p></div></section>
+      <section class="faraway-screen faraway-title"><div class="faraway-entry">${entryFormMarkup}</div></section>
       <section class="faraway-screen faraway-pause"><div class="faraway-title-card"><p class="faraway-overline">KÜLƏK GÖZLƏYİR</p><h2>Fasilə</h2><button class="faraway-continue">Davam et</button><button class="faraway-title-button">Başlığa qayıt</button></div></section>
       <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button data-touch="jump">Tullan</button><button data-touch="dash">Sürət</button></div>
     `
-    this.root.querySelector('.faraway-start')!.addEventListener('click', () => this.onPlay())
+    mountEntryAnimation(() => this.onPlay())
     this.root.querySelector('.faraway-continue')!.addEventListener('click', () => this.onResume())
     this.root.querySelector('.faraway-title-button')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-title')))
     this.root.querySelector('.faraway-pause')!.addEventListener('click', () => this.onPause())
     this.root.querySelector('.faraway-next')!.addEventListener('click', () => this.advanceTalk())
     this.root.querySelector('.faraway-focus')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-interact')))
-    this.root.querySelector<HTMLInputElement>('#faraway-name')!.addEventListener('keydown', e => { if (e.key === 'Enter') this.root.querySelector<HTMLButtonElement>('.faraway-start')!.click() })
   }
 
   get name(): string { return this.root.querySelector<HTMLInputElement>('#faraway-name')!.value.trim().replace(/[{}\u0000-\u001f]/g, '').slice(0, 12) }

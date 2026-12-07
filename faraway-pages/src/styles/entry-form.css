@@ -1,0 +1,95 @@
+.faraway-title.faraway-screen.is-visible {
+  display: block;
+  padding: 0;
+  background: #faf9f6;
+  color: #000;
+}
+.faraway-entry,
+.faraway-entry .container {
+  position: fixed;
+  inset: 0;
+}
+.faraway-entry .container {
+  inset: auto;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: sans-serif;
+}
+.faraway-entry svg,
+.faraway-entry .form-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.faraway-entry .form-container {
+  width: 270px;
+}
+.faraway-entry svg {
+  width: min(1000px, 100vw);
+  pointer-events: none;
+}
+.faraway-entry .form-row {
+  display: flex;
+  width: 100%;
+  height: 60px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.faraway-entry .form-row input {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 5px;
+  border: 2px solid #ddd;
+  outline: none;
+  background: transparent;
+  color: #000;
+  font: 15px sans-serif;
+  text-align: left;
+}
+.faraway-entry .form-row input.valid {
+  border-color: #000;
+}
+.faraway-entry .form-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 0 10px 0 0;
+  padding: 0;
+  border: 2px solid #ddd;
+  appearance: none;
+  background: #fff;
+}
+.faraway-entry .form-row input[type="checkbox"]:checked {
+  border-color: #000;
+  background: #000;
+  box-shadow: inset 0 0 0 4px #fff;
+}
+.faraway-entry .form-row input[type="submit"] {
+  height: 40px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  color: #000;
+}
+.faraway-entry .form-row input[type="submit"]:hover {
+  background: #ddd;
+}
+.faraway-entry .form-row,
+.faraway-entry .form-row input,
+.faraway-entry .form-row input::placeholder {
+  font-family: sans-serif;
+  font-size: 15px;
+}
+.faraway-entry svg {
+  stroke-width: 1.2px;
+  stroke: #000;
+  fill: none;
+}
+@media (max-width: 600px) {
+  .faraway-entry .container {
+    top: 42%;
+  }
+}
