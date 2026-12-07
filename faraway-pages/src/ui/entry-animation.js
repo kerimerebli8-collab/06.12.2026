@@ -126,8 +126,9 @@ emailEl.addEventListener('input', () => {
     }
 })
 
-submitBtn.addEventListener('click', () => {
-    if (emailValid && checkboxEl.checked && nameValid && sprayRepeatCounter > 1) {
+submitBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (emailValid && checkboxEl.checked && nameValid) {
         onPlay();
         gsap.to("svg > *", {
             duration: .1,
