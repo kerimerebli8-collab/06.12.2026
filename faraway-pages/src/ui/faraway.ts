@@ -14,6 +14,7 @@ const CAPTIONS: Record<string, string> = {
   edge: 'Külək təpənin kənarında yumşaqca əsir.',
   arrive: 'Bu gün heç yerə tələsmirsən.',
 }
+const PUBLIC_ASSET_BASE = import.meta.env.BASE_URL
 
 export class FarawayUi {
   private readonly root: HTMLElement
@@ -29,20 +30,30 @@ export class FarawayUi {
     this.root.innerHTML = `
       <div class="faraway-intro" role="status" aria-label="AETHRON studio">
         <div class="faraway-intro-content faraway-intro-aethron">
-          <img class="faraway-intro-logo" src="/aethron-play.png" alt="" width="256" height="256"/>
+          <img class="faraway-intro-logo" src="${PUBLIC_ASSET_BASE}aethron-play.png" alt="" width="256" height="256"/>
           <div class="faraway-intro-brand"><span>AETHRON</span><small>studio</small></div>
         </div>
         <div class="faraway-intro-content faraway-intro-hobbies">
-          <img class="faraway-intro-logo" src="/hobbies-ghost.jpg" alt="" width="256" height="256"/>
+          <img class="faraway-intro-logo" src="${PUBLIC_ASSET_BASE}hobbies-ghost.jpg" alt="" width="256" height="256"/>
           <div class="faraway-intro-brand"><span>HOBBIES</span><small>games</small></div>
         </div>
       </div>
-      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause" aria-label="Fasilə">Ⅱ</button></header>
+      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></header>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
       <div class="faraway-talk" aria-live="polite"><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
       <section class="faraway-screen faraway-title"><div class="faraway-entry">${entryFormMarkup}</div></section>
-      <section class="faraway-screen faraway-pause"><div class="faraway-title-card"><p class="faraway-overline">KÜLƏK GÖZLƏYİR</p><h2>Fasilə</h2><button class="faraway-continue">Davam et</button><button class="faraway-title-button">Başlığa qayıt</button></div></section>
+      <section class="faraway-screen faraway-pause-screen" role="dialog" aria-modal="true" aria-labelledby="faraway-pause-title" aria-describedby="faraway-pause-subtitle">
+        <div class="faraway-pause-card">
+          <div class="faraway-pause-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="faraway-overline">SƏYAHƏTƏ QISA FASİLƏ</p>
+          <h2 id="faraway-pause-title">Fasilə</h2>
+          <p class="faraway-pause-subtitle" id="faraway-pause-subtitle">Bulud dənizi səni gözləyir.</p>
+          <button class="faraway-continue"><span>Oyuna qayıt</span><span aria-hidden="true">→</span></button>
+          <button class="faraway-title-button">Başlanğıca qayıt</button>
+          <div class="faraway-pause-hint"><kbd>ESC</kbd><span>oyuna qayıt</span></div>
+        </div>
+      </section>
       <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button data-touch="jump">Tullan</button><button data-touch="dash">Sürət</button></div>
     `
     mountEntryAnimation(() => {
@@ -51,7 +62,7 @@ export class FarawayUi {
     })
     this.root.querySelector('.faraway-continue')!.addEventListener('click', () => this.onResume())
     this.root.querySelector('.faraway-title-button')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-title')))
-    this.root.querySelector('.faraway-pause')!.addEventListener('click', () => this.onPause())
+    this.root.querySelector('.faraway-pause-trigger')!.addEventListener('click', () => this.onPause())
     this.root.querySelector('.faraway-next')!.addEventListener('click', () => this.advanceTalk())
     this.root.querySelector('.faraway-focus')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-interact')))
   }
@@ -102,10 +113,14 @@ export class FarawayUi {
     }, aethronDuration)
   }
   showHud(): void { this.mode = 'hud'; this.toggleScreens() }
-  showPause(): void { this.mode = 'pause'; this.toggleScreens() }
+  showPause(): void {
+    this.mode = 'pause'
+    this.toggleScreens()
+    this.root.querySelector<HTMLButtonElement>('.faraway-continue')!.focus({ preventScroll: true })
+  }
   private toggleScreens(): void {
     this.root.querySelector('.faraway-title')!.classList.toggle('is-visible', this.mode === 'title')
-    this.root.querySelector('.faraway-screen.faraway-pause')!.classList.toggle('is-visible', this.mode === 'pause')
+    this.root.querySelector('.faraway-pause-screen')!.classList.toggle('is-visible', this.mode === 'pause')
     this.root.querySelector('.faraway-hud')!.classList.toggle('is-visible', this.mode === 'hud' || this.mode === 'pause')
     this.root.querySelector('.faraway-focus')!.classList.remove('is-visible')
   }

@@ -60,8 +60,9 @@ try {
   await page.screenshot({ path: `${out}/03-faraway-play.png` })
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => window.__game?.game?.mode === 'paused')
-  await page.waitForSelector('.faraway-pause.is-visible')
-  const pauseBounds = await page.locator('.faraway-pause .faraway-title-card').boundingBox()
+  await page.waitForSelector('.faraway-pause-screen.is-visible')
+  await page.waitForTimeout(500)
+  const pauseBounds = await page.locator('.faraway-pause-card').boundingBox()
   if (!pauseBounds) throw new Error('Faraway pause card is missing')
   const viewport = page.viewportSize()
   const pauseCenterX = pauseBounds.x + pauseBounds.width / 2
