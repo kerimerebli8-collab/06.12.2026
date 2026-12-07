@@ -27,6 +27,16 @@ export class FarawayUi {
   constructor(root: HTMLElement, private readonly onPlay: () => void, private readonly onResume: () => void, private readonly onPause: () => void) {
     this.root = root
     this.root.innerHTML = `
+      <div class="faraway-intro" role="status" aria-label="AETHRON studio">
+        <div class="faraway-intro-content faraway-intro-aethron">
+          <img class="faraway-intro-logo" src="/aethron-play.png" alt="" width="256" height="256"/>
+          <div class="faraway-intro-brand"><span>AETHRON</span><small>studio</small></div>
+        </div>
+        <div class="faraway-intro-content faraway-intro-hobbies">
+          <img class="faraway-intro-logo" src="/hobbies-ghost.jpg" alt="" width="256" height="256"/>
+          <div class="faraway-intro-brand"><span>HOBBIES</span><small>games</small></div>
+        </div>
+      </div>
       <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause" aria-label="Fasilə">Ⅱ</button></header>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
@@ -35,7 +45,10 @@ export class FarawayUi {
       <section class="faraway-screen faraway-pause"><div class="faraway-title-card"><p class="faraway-overline">KÜLƏK GÖZLƏYİR</p><h2>Fasilə</h2><button class="faraway-continue">Davam et</button><button class="faraway-title-button">Başlığa qayıt</button></div></section>
       <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button data-touch="jump">Tullan</button><button data-touch="dash">Sürət</button></div>
     `
-    mountEntryAnimation(() => this.onPlay())
+    mountEntryAnimation(() => {
+      this.onPlay()
+      this.showIntro()
+    })
     this.root.querySelector('.faraway-continue')!.addEventListener('click', () => this.onResume())
     this.root.querySelector('.faraway-title-button')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-title')))
     this.root.querySelector('.faraway-pause')!.addEventListener('click', () => this.onPause())
@@ -59,6 +72,35 @@ export class FarawayUi {
   }
   setBoot(): void { this.mode = 'boot'; this.root.querySelector('.faraway-screen')?.classList.add('is-visible') }
   showTitle(): void { this.mode = 'title'; this.talking = false; this.toggleScreens(); this.root.querySelector<HTMLInputElement>('#faraway-name')!.focus({ preventScroll: true }) }
+  private showIntro(): void {
+    const intro = this.root.querySelector<HTMLElement>('.faraway-intro')!
+    const aethron = this.root.querySelector<HTMLElement>('.faraway-intro-aethron')!
+    const hobbies = this.root.querySelector<HTMLElement>('.faraway-intro-hobbies')!
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    intro.classList.remove('is-leaving')
+    intro.classList.add('is-visible')
+    aethron.classList.remove('is-leaving')
+    aethron.classList.add('is-active')
+    hobbies.classList.remove('is-active', 'is-leaving')
+    const aethronDuration = reducedMotion ? 350 : 2300
+    const transitionDuration = reducedMotion ? 100 : 600
+    const hobbiesDuration = reducedMotion ? 350 : 2100
+    window.setTimeout(() => {
+      aethron.classList.add('is-leaving')
+      window.setTimeout(() => {
+        aethron.classList.remove('is-active', 'is-leaving')
+        hobbies.classList.add('is-active')
+        window.setTimeout(() => {
+          intro.classList.add('is-leaving')
+          window.setTimeout(() => {
+            intro.classList.remove('is-visible', 'is-leaving')
+            hobbies.classList.remove('is-active')
+            this.root.dispatchEvent(new CustomEvent('faraway-intro-finished'))
+          }, reducedMotion ? 100 : 700)
+        }, hobbiesDuration)
+      }, transitionDuration)
+    }, aethronDuration)
+  }
   showHud(): void { this.mode = 'hud'; this.toggleScreens() }
   showPause(): void { this.mode = 'pause'; this.toggleScreens() }
   private toggleScreens(): void {

@@ -50,6 +50,7 @@ async function boot(): Promise<void> {
     audio.unlock()
     audio.startMusic()
     game.start()
+    game.frozen = true
     void room.start()
     ui.showHud()
     loop.resetAccumulator()
@@ -86,6 +87,7 @@ async function boot(): Promise<void> {
   }
   root.addEventListener('faraway-interact', interact)
   root.addEventListener('faraway-title', toTitle)
+  root.addEventListener('faraway-intro-finished', () => { game.frozen = false })
 
   loop = new GameLoop({
     beforeFrame: () => input.update(),
