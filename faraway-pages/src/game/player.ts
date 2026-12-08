@@ -12,6 +12,8 @@ import { terrainHeight } from './terrain'
 export class Player {
   yaw: number
   pitch: number
+  posture: 'standing' | 'sitting' | 'lying' = 'standing'
+  private postureBlend = 1
   readonly feet = new THREE.Vector3()
   readonly velocity = new THREE.Vector3()
   grounded = true
@@ -73,9 +75,20 @@ export class Player {
   step(dt: number, input: Input): void {
     const P = CONFIG.player
     this.prev.copy(this.cur)
+    if (input.consume('sit')) {
+      this.posture = this.posture === 'sitting' ? 'standing' : 'sitting'
+    }
+    if (input.consume('lie')) {
+      this.posture = this.posture === 'lying' ? 'standing' : 'lying'
+    }
+    if (this.posture !== 'standing' && input.consume('jump')) {
+      this.posture = 'standing'
+    }
+    this.postureBlend += ((((this.posture === 'standing' ? 1 : this.posture === 'sitting' ? 0.58 : 0.28) - this.postureBlend) * (1 - Math.exp(-7 * dt))))
+    const resting = this.posture !== 'standing'
     const idle = Math.hypot(input.move.x, input.move.y) < 0.05
-    const sprint = input.held('sprint') && input.move.y > 0.2
-    const speed = sprint ? P.sprintSpeed : P.walkSpeed
+    const sprint = !resting && input.held('sprint') && input.move.y > 0.2
+    const speed = resting ? 0 : sprint ? P.sprintSpeed : P.walkSpeed
     const sin = Math.sin(this.yaw)
     const cos = Math.cos(this.yaw)
     // Forward is -z at yaw 0.
@@ -160,7 +173,8 @@ export class Player {
     const P = CONFIG.player
     const pos = new THREE.Vector3().lerpVectors(this.prev, this.cur, alpha)
     this.feet.set(pos.x, pos.y - P.halfHeight - P.radius, pos.z)
-    camera.position.set(pos.x, this.feet.y + P.eyeHeight, pos.z)
+    const eyeHeight = P.eyeHeight * this.postureBlend
+    camera.position.set(pos.x, this.feet.y + eyeHeight, pos.z)
     if (!reducedMotion) {
       const ph = this.bob * Math.PI
       camera.position.y += Math.abs(Math.sin(ph)) * 0.05 * this.bobAmp - 0.025 * this.bobAmp

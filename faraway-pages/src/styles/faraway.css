@@ -181,4 +181,23 @@
 .faraway-caption { position:absolute; top:19%; left:50%; transform:translate(-50%,-5px); padding:9px 15px; border-radius:20px; background:#142b39a8; color:#fff1d7; text-align:center; font-size:13px; opacity:0; transition:opacity .4s, transform .4s; pointer-events:none; }
 .faraway-caption.is-visible { opacity:1; transform:translate(-50%,0); }
 .faraway-error { position:absolute; top:25%; left:10%; right:10%; padding:18px; background:#192b33ee; color:#fff; border-radius:12px; }
+.touch-sit,
+.touch-lie {
+  position: absolute;
+  right: calc(112px + var(--safe-r, 0px));
+  width: 58px;
+  height: 58px;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+  background: #17233599;
+  color: #fff7e7;
+  backdrop-filter: blur(10px);
+  font: 700 11px 'Figtree', sans-serif;
+  letter-spacing: .02em;
+  touch-action: none;
+}
+.touch-sit { bottom: calc(96px + var(--safe-b, 0px)); }
+.touch-lie { bottom: calc(158px + var(--safe-b, 0px)); }
+.touch-sit.is-down,
+.touch-lie.is-down { background: #e5c88e; color: #263b3e; transform: scale(.94); }
 @media(max-width:600px){ .faraway-hud{inset:14px 14px auto}.faraway-title-card{padding:28px 20px}.faraway-controls{font-size:10px}.faraway-talk{bottom:16px;padding:17px 18px 14px}.faraway-line{min-height:70px}.faraway-focus{bottom:18%;} }

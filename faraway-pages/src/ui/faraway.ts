@@ -57,7 +57,7 @@ export class FarawayUi {
           <div class="faraway-pause-hint"><kbd>ESC</kbd><span>oyuna qayıt</span></div>
         </div>
       </section>
-      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button data-touch="jump">Tullan</button><button data-touch="dash">Sürət</button></div>
+      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button class="touch-btn touch-jump" data-touch="jump">Tullan</button><button class="touch-btn touch-sprint" data-touch="dash">Sürət</button><button class="touch-btn touch-sit" data-touch="sit">Otur</button><button class="touch-btn touch-lie" data-touch="lie">Uzan</button></div>
     `
     mountEntryAnimation(() => {
       this.onPlay()
