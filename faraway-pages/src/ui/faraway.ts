@@ -251,7 +251,7 @@ export class FarawayUi {
   }
 
   private setupMusic(): void {
-    const player = new HTMLAudioElement()
+    const player = document.createElement('audio')
     let trackIndex = 0
     const title = this.root.querySelector<HTMLElement>('.faraway-music-title')!
     const artist = this.root.querySelector<HTMLElement>('.faraway-music-artist')!

@@ -17,7 +17,9 @@ export class Audio {
   private buffers = new Map<string, AudioBuffer>()
 
   constructor() {
-    this.ctx = new AudioContext()
+    const AudioContextCtor = window.AudioContext ?? (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextCtor) throw new Error('Bu brauzerdə Web Audio dəstəklənmir.')
+    this.ctx = new AudioContextCtor()
     this.master = this.ctx.createGain()
     this.music = this.ctx.createGain()
     this.sfx = this.ctx.createGain()
