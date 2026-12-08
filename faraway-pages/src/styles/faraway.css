@@ -172,6 +172,45 @@
 .faraway-talk-accent { position:absolute; left:0; top:18px; bottom:18px; width:4px; border-radius:0 4px 4px 0; background:linear-gradient(180deg,#f4d99d,#9cbea7); box-shadow:0 0 18px #f1d89a66; }
 .faraway-talk::after { content:"AETHRON"; position:absolute; right:-8px; bottom:-20px; font-family:'Sora',sans-serif; font-size:72px; font-weight:800; letter-spacing:.08em; color:#ffffff05; pointer-events:none; }
 .faraway-talk.is-visible { display:block; }
+.faraway-rose-links {
+  position:absolute;
+  right:28px;
+  top:20px;
+  display:none;
+  align-items:center;
+  gap:7px;
+  z-index:3;
+}
+.faraway-rose-links.is-visible { display:flex; }
+.faraway-rose-links a {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid #ffffff38;
+  border-radius:12px;
+  background:#ffffff12;
+  box-shadow:0 8px 20px #09152255,inset 0 1px #ffffff16;
+  backdrop-filter:blur(10px);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.faraway-rose-links a:hover,
+.faraway-rose-links a:focus-visible {
+  transform:translateY(-3px) scale(1.04);
+  border-color:#efd79d99;
+  background:#efd79d24;
+  outline:none;
+}
+.faraway-rose-links svg {
+  width:20px;
+  height:20px;
+  fill:#f7f2df;
+}
+.faraway-rose-links a:first-child svg { fill:#ff5a67; }
+.faraway-rose-links a:nth-child(2) svg { fill:#eef6f4; }
+.faraway-rose-links a:nth-child(3) svg { fill:#9fbfff; }
+.faraway-rose-links a:nth-child(4) svg { fill:#fff; }
+.faraway-rose-links .faraway-social-cutout { fill:#263d48; }
 .faraway-speaker { display:inline-flex; align-items:center; min-height:24px; color:#efd39d; font-weight:800; letter-spacing:.12em; font-size:11px; text-transform:uppercase; }
 .faraway-speaker:empty { display:none; }
 .faraway-speaker:not(:empty)::before { content:""; width:7px; height:7px; margin-right:9px; border-radius:50%; background:#eacb86; box-shadow:0 0 12px #eacb86aa; }

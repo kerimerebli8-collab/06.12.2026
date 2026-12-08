@@ -82,7 +82,7 @@ async function boot(): Promise<void> {
     if (!lines) return
     audio.play('ui')
     const personalized = lines.map(([speaker, text]) => [speaker, text.split('{name}').join(save.data.name || 'səyahətçi')] as const)
-    ui.openTalk(personalized, () => game.encounters.endDialogue())
+    ui.openTalk(personalized, () => game.encounters.endDialogue(), game.encounters.focus?.target)
   }
   root.addEventListener('faraway-interact', interact)
   root.addEventListener('faraway-title', toTitle)

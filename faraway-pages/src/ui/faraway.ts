@@ -35,6 +35,9 @@ export class FarawayUi {
   private lineIndex = 0
   private doneTalk: () => void = () => {}
   private captionTimer = 0
+  private musicPlayer: HTMLAudioElement | null = null
+  private musicVolume = 0.65
+  private musicFadeTimer = 0
   talking = false
 
   constructor(root: HTMLElement, private readonly onPlay: () => void, private readonly onResume: () => void, private readonly onPause: () => void) {
@@ -74,7 +77,26 @@ export class FarawayUi {
       </aside>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
-      <div class="faraway-talk" aria-live="polite"><div class="faraway-talk-accent"></div><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
+      <div class="faraway-talk" aria-live="polite">
+        <div class="faraway-talk-accent"></div>
+        <div class="faraway-speaker"></div>
+        <p class="faraway-line"></p>
+        <div class="faraway-rose-links" aria-label="AETHRON sosial hesabları">
+          <a href="https://www.youtube.com/@AETHRON-KE21" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="faraway-social-cutout" d="m9.6 15.6 6.3-3.6-6.3-3.6v7.2Z"/></svg>
+          </a>
+          <a href="https://x.com/AETHRON" target="_blank" rel="noopener noreferrer" aria-label="Twitter X" title="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.1l7.4-8.5L2.8 2h6.5l4.4 5.8L18.9 2Zm-1.1 17.9h1.7L8.3 4H6.5l11.3 15.9Z"/></svg>
+          </a>
+          <a href="https://discord.com/channels/1578038059642003588/1578039008355688499" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.7A19 19 0 0 0 15.6 3l-.6 1.2a17 17 0 0 0-6 0L8.4 3a19 19 0 0 0-4.7 1.7A20 20 0 0 0 1 18.1a19 19 0 0 0 5.8 3l1.2-1.9-1.8-.9.4-.3c3.5 1.6 7.3 1.6 10.8 0l.4.3-1.8.9 1.2 1.9a19 19 0 0 0 5.8-3 20 20 0 0 0-2.7-13.4ZM8.2 15.3c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Zm7.6 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@AETHRON" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 2c.3 2.2 1.5 3.7 3.7 4.1v3.2a7.7 7.7 0 0 1-3.7-1v6.4a6.3 6.3 0 1 1-5.4-6.2v3.3a3 3 0 1 0 2.1 2.9V2h3.3Z"/></svg>
+          </a>
+        </div>
+        <button class="faraway-next">Davam et <span>⏎</span></button>
+      </div>
       <section class="faraway-screen faraway-title"><div class="faraway-entry">${entryFormMarkup}</div></section>
       <section class="faraway-screen faraway-pause-screen" role="dialog" aria-modal="true" aria-labelledby="faraway-pause-title" aria-describedby="faraway-pause-subtitle">
         <div class="faraway-pause-card">
@@ -92,6 +114,7 @@ export class FarawayUi {
     mountEntryAnimation(() => {
       this.onPlay()
       this.showIntro()
+      void this.startMusic()
     })
     this.root.querySelector('.faraway-continue')!.addEventListener('click', () => this.onResume())
     this.root.querySelector('.faraway-title-button')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-title')))
@@ -169,12 +192,13 @@ export class FarawayUi {
     el.textContent = target ? `E  ·  ${TARGETS[target]} ilə danış` : ''
     el.classList.toggle('is-visible', this.mode === 'hud' && !!target && !this.talking)
   }
-  openTalk(lines: Line[], done: () => void): void {
+  openTalk(lines: Line[], done: () => void, target?: Target): void {
     this.lines = lines
     this.lineIndex = 0
     this.doneTalk = done
     this.talking = true
     this.root.querySelector('.faraway-talk')!.classList.add('is-visible')
+    this.root.querySelector('.faraway-rose-links')!.classList.toggle('is-visible', target === 'rose')
     this.showLine()
     this.setFocus(null)
   }
@@ -184,6 +208,7 @@ export class FarawayUi {
     if (this.lineIndex >= this.lines.length) {
       this.talking = false
       this.root.querySelector('.faraway-talk')!.classList.remove('is-visible')
+      this.root.querySelector('.faraway-rose-links')!.classList.remove('is-visible')
       this.doneTalk()
       return
     }
@@ -208,6 +233,23 @@ export class FarawayUi {
     }
   }
 
+  async startMusic(): Promise<void> {
+    const player = this.musicPlayer
+    if (!player) return
+    try {
+      await player.play()
+      window.clearInterval(this.musicFadeTimer)
+      const target = this.musicVolume
+      player.volume = 0
+      this.musicFadeTimer = window.setInterval(() => {
+        player.volume = Math.min(target, player.volume + target / 40)
+        if (player.volume >= target) window.clearInterval(this.musicFadeTimer)
+      }, 50)
+    } catch {
+      // The browser can deny autoplay; the visible play button remains available.
+    }
+  }
+
   private setupMusic(): void {
     const player = new HTMLAudioElement()
     let trackIndex = 0
@@ -219,7 +261,9 @@ export class FarawayUi {
     const time = this.root.querySelector<HTMLElement>('.faraway-music-time')!
     const duration = this.root.querySelector<HTMLElement>('.faraway-music-duration')!
     player.preload = 'metadata'
-    player.volume = Number(volume.value) / 100
+    this.musicPlayer = player
+    this.musicVolume = Number(volume.value) / 100
+    player.volume = 0
 
     const formatTime = (seconds: number): string => {
       if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
@@ -260,7 +304,10 @@ export class FarawayUi {
     this.root.querySelector('.faraway-music-toggle')!.addEventListener('click', () => {
       this.root.querySelector('.faraway-music')!.classList.toggle('is-expanded')
     })
-    volume.addEventListener('input', () => { player.volume = Number(volume.value) / 100 })
+    volume.addEventListener('input', () => {
+      this.musicVolume = Number(volume.value) / 100
+      player.volume = this.musicVolume
+    })
     progress.addEventListener('input', () => {
       if (Number.isFinite(player.duration)) player.currentTime = Number(progress.value) / 100 * player.duration
     })
