@@ -48,7 +48,6 @@ async function boot(): Promise<void> {
     const name = ui.name
     if (name !== save.data.name) save.update({ name })
     audio.unlock()
-    audio.startMusic()
     game.start()
     game.frozen = true
     void room.start()

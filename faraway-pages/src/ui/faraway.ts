@@ -18,6 +18,15 @@ const CAPTIONS: Record<string, string> = {
   arrive: 'Bu gün heç yerə tələsmirsən.',
 }
 const PUBLIC_ASSET_BASE = import.meta.env.BASE_URL
+const MUSIC_TRACKS = [
+  { title: 'Love Me Not', artist: 'Ravyn Lenae', file: 'music/love-me-not.mp3' },
+  { title: 'Criminal', artist: 'Britney Spears', file: 'music/britney-criminal.mp3' },
+  { title: 'Havana', artist: 'Camila Cabello', file: 'music/camila-havana.mp3' },
+  { title: 'Love Nwantiti', artist: 'CKay', file: 'music/ckay-love-nwantiti.mp3' },
+  { title: 'Say My Name', artist: 'David Guetta ft. Bebe Rexha & J Balvin', file: 'music/david-guetta-say-my-name.mp3' },
+  { title: 'Woman', artist: 'Doja Cat', file: 'music/doja-cat-woman.mp3' },
+  { title: 'One Dance', artist: 'Drake ft. Wizkid & Kyla', file: 'music/drake-one-dance.mp3' },
+] as const
 
 export class FarawayUi {
   private readonly root: HTMLElement
@@ -42,6 +51,27 @@ export class FarawayUi {
         </div>
       </div>
       <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></header>
+      <aside class="faraway-music" aria-label="Musiqi pleyeri">
+        <button class="faraway-music-toggle" type="button" aria-label="Musiqi siyahısını aç">♫</button>
+        <div class="faraway-music-panel">
+          <div class="faraway-music-now">
+            <span class="faraway-music-label">İNDİ ÇALIR</span>
+            <strong class="faraway-music-title"></strong>
+            <small class="faraway-music-artist"></small>
+          </div>
+          <div class="faraway-music-progress-row">
+            <span class="faraway-music-time">0:00</span>
+            <input class="faraway-music-progress" type="range" min="0" max="100" value="0" aria-label="Mahnı vaxtı">
+            <span class="faraway-music-duration">0:00</span>
+          </div>
+          <div class="faraway-music-controls">
+            <button class="faraway-music-prev" type="button" aria-label="Əvvəlki mahnı">|‹</button>
+            <button class="faraway-music-play" type="button" aria-label="Dəyişdir">▶</button>
+            <button class="faraway-music-next" type="button" aria-label="Sonrakı mahnı">›|</button>
+            <input class="faraway-music-volume" type="range" min="0" max="100" value="65" aria-label="Səs səviyyəsi">
+          </div>
+        </div>
+      </aside>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
       <div class="faraway-talk" aria-live="polite"><div class="faraway-talk-accent"></div><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
@@ -68,6 +98,7 @@ export class FarawayUi {
     this.root.querySelector('.faraway-pause-trigger')!.addEventListener('click', () => this.onPause())
     this.root.querySelector('.faraway-next')!.addEventListener('click', () => this.advanceTalk())
     this.root.querySelector('.faraway-focus')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-interact')))
+    this.setupMusic()
   }
 
   get name(): string { return this.root.querySelector<HTMLInputElement>('#faraway-name')!.value.trim().replace(/[{}\u0000-\u001f]/g, '').slice(0, 12) }
@@ -125,6 +156,7 @@ export class FarawayUi {
     this.root.querySelector('.faraway-title')!.classList.toggle('is-visible', this.mode === 'title')
     this.root.querySelector('.faraway-pause-screen')!.classList.toggle('is-visible', this.mode === 'pause')
     this.root.querySelector('.faraway-hud')!.classList.toggle('is-visible', this.mode === 'hud' || this.mode === 'pause')
+    this.root.querySelector('.faraway-music')!.classList.toggle('is-visible', this.mode === 'hud' || this.mode === 'pause')
     this.root.querySelector('.faraway-focus')!.classList.remove('is-visible')
   }
   setFocus(target: Target | null): void {
@@ -169,5 +201,71 @@ export class FarawayUi {
       this.captionTimer -= dt
       if (this.captionTimer <= 0) this.root.querySelector('.faraway-caption')!.classList.remove('is-visible')
     }
+  }
+
+  private setupMusic(): void {
+    const player = new HTMLAudioElement()
+    let trackIndex = 0
+    const title = this.root.querySelector<HTMLElement>('.faraway-music-title')!
+    const artist = this.root.querySelector<HTMLElement>('.faraway-music-artist')!
+    const play = this.root.querySelector<HTMLButtonElement>('.faraway-music-play')!
+    const progress = this.root.querySelector<HTMLInputElement>('.faraway-music-progress')!
+    const volume = this.root.querySelector<HTMLInputElement>('.faraway-music-volume')!
+    const time = this.root.querySelector<HTMLElement>('.faraway-music-time')!
+    const duration = this.root.querySelector<HTMLElement>('.faraway-music-duration')!
+    player.preload = 'metadata'
+    player.volume = Number(volume.value) / 100
+
+    const formatTime = (seconds: number): string => {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+      const minutes = Math.floor(seconds / 60)
+      return `${minutes}:${Math.floor(seconds % 60).toString().padStart(2, '0')}`
+    }
+    const loadTrack = (index: number): void => {
+      trackIndex = (index + MUSIC_TRACKS.length) % MUSIC_TRACKS.length
+      const track = MUSIC_TRACKS[trackIndex]
+      title.textContent = track.title
+      artist.textContent = track.artist
+      player.src = `${PUBLIC_ASSET_BASE}${track.file}`
+      player.load()
+      progress.value = '0'
+      time.textContent = '0:00'
+      duration.textContent = '0:00'
+    }
+    const togglePlay = async (): Promise<void> => {
+      if (player.paused) {
+        try { await player.play(); play.textContent = 'Ⅱ'; play.setAttribute('aria-label', 'Mahnını dayandır') }
+        catch { play.textContent = '▶'; play.setAttribute('aria-label', 'Mahnını çal') }
+      } else {
+        player.pause()
+        play.textContent = '▶'
+        play.setAttribute('aria-label', 'Mahnını çal')
+      }
+    }
+    const changeTrack = (delta: number): void => {
+      const wasPlaying = !player.paused
+      loadTrack(trackIndex + delta)
+      if (wasPlaying) void player.play().catch(() => undefined)
+    }
+
+    loadTrack(0)
+    play.addEventListener('click', () => void togglePlay())
+    this.root.querySelector('.faraway-music-prev')!.addEventListener('click', () => changeTrack(-1))
+    this.root.querySelector('.faraway-music-next')!.addEventListener('click', () => changeTrack(1))
+    this.root.querySelector('.faraway-music-toggle')!.addEventListener('click', () => {
+      this.root.querySelector('.faraway-music')!.classList.toggle('is-expanded')
+    })
+    volume.addEventListener('input', () => { player.volume = Number(volume.value) / 100 })
+    progress.addEventListener('input', () => {
+      if (Number.isFinite(player.duration)) player.currentTime = Number(progress.value) / 100 * player.duration
+    })
+    player.addEventListener('play', () => { play.textContent = 'Ⅱ'; play.setAttribute('aria-label', 'Mahnını dayandır') })
+    player.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Mahnını çal') })
+    player.addEventListener('loadedmetadata', () => { duration.textContent = formatTime(player.duration) })
+    player.addEventListener('timeupdate', () => {
+      progress.value = String(player.duration ? player.currentTime / player.duration * 100 : 0)
+      time.textContent = formatTime(player.currentTime)
+    })
+    player.addEventListener('ended', () => changeTrack(1))
   }
 }
