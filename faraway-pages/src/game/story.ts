@@ -7,7 +7,7 @@ import type { Locale } from '../engine/save'
  */
 
 /** '' = narration (no name shown). */
-export type Speaker = '' | 'fox' | 'rose' | 'sheep' | 'tapir' | 'shoebill' | 'you'
+export type Speaker = '' | 'fox' | 'rose' | 'sheep' | 'tapir' | 'shoebill' | 'you' | 'aethron' | 'ceo' | 'admin' | 'hobbies' | 'creator' | 'partner'
 export type Line = readonly [Speaker, string]
 export type Target = 'plane' | 'hat' | 'sprout' | 'fox' | 'rose' | 'sheep' | 'box' | 'tapir' | 'shoebill' | 'guardian'
 export type StarId = Target
@@ -477,7 +477,172 @@ const en: Book = {
   },
 }
 
-export const BOOKS: Record<Locale, Book> = { 'zh-CN': zh, en, az: en }
+const az: Book = {
+  plane: {
+    first: [
+      ['aethron', '{name}, AETHRON world-ına xoş gəlmisən. Burada hər klik bir layihə məlumatı açır.'],
+      ['aethron', 'AETHRON studio — ideyanı işlək, göz oxşayan və sürətli rəqəmsal təcrübəyə çevirən yaradıcı texnologiya studiyasıdır.'],
+      ['aethron', 'İnteraktiv oyunlar, 3D dünyalar, web platformalar, brend saytları və qrafik dizayn sahələrində tam dövrəli həllər təqdim edirik.'],
+      ['ceo', 'CEO: ARABLİ. Vizyon, məhsul keyfiyyəti və müştəri təcrübəsinə məsul rəhbərdir.'],
+      ['partner', 'Əsas yaradıcılıq və oyun tərəfdaşımız: HOBBIES games.'],
+    ],
+    again: [
+      [['aethron', 'AETHRON studio hər layihədə konsept, dizayn, inkişaf, test və yerləşdirməni vahid səviyyədə aparır.']],
+      [['ceo', 'ARABLİ — böyük dizayn görüşlərini ölçüləbilən strateji nəticələrə çevirməyi əsas tutur.']],
+      [['partner', 'HOBBIES games və AETHRON studio birlikdə oyunda dünya quruculuğu, personaj və atmosfer yaradır.']],
+    ],
+  },
+  hat: {
+    first: [
+      ['aethron', 'Vizual dil — rəng, tipografiya, animasiya və istifadəçi davranışı gözlənilməz formada birləşir.'],
+      ['aethron', 'AETHRON studio hər brend üçün fərqli, yadda qalan və peşəkar qrafik sistemlər hazırlayır.'],
+      ['ceo', 'CEO ARABLİ tərəfindən bütün layihələrdə təfərrüata fokus və keyfiyyət standartı təmin edilir.'],
+    ],
+    again: [
+      [['aethron', 'Xüsusi logo, UI dizaynı, sosial media vizualları və tam brend identifikasiyası təqdim edirik.']],
+      [['admin', 'Administrator: BABAYEV. Məsuliyyətli proses, komanda koordinasiyası və sistem idarəçiliyi onun nəzarətindədir.']],
+    ],
+  },
+  sprout: {
+    first: [
+      ['aethron', 'İnkişaf prosesi üç addımlı işləyir: konseptin aydınlaşdırılması, prototip və premium son məhsul.'],
+      ['aethron', 'Prototiplər real istifadəçi ssenarilərinə uyğun qurulur; son mərhələdə performans və stabillik optimallaşdırılır.'],
+      ['aethron', 'AETHRON studio sadəcə görünüşü deyil, rahat işləyən və miqyaslana bilən sistem qurur.'],
+    ],
+    more: [['aethron', 'Hər layihə üçün həm masaüstü, həm mobil, həm də interaktiv platforma uyğunluğu nəzərə alınır.']],
+    last: [
+      ['aethron', 'Bu gün üçün inkişaf planı tamamlandı.'],
+      ['ceo', 'Növbəti mərhələnin uğuru birgə təfərrüata və dəqiq mərhələ bölgüsünə bağlıdır — ARABLİ.'],
+    ],
+  },
+  fox: {
+    meet: [
+      [
+        ['hobbies', 'HOBBIES games — oyun, personaj və hekayə yaratmaqda rəqəmsal yaradıcılığın canlı tərəfidir.'],
+        ['creator', 'CEO və əsas yaradıcısı: HUSEYIN.'],
+        ['hobbies', 'Oyun dünyaları, interaktiv mexanikalar, qarışıq əyləncə təcrübələri və indie ruhlu layihələr üzərində çalışırıq.'],
+        ['partner', 'AETHRON studio rəsm, texnologiya və məhsul keyfiyyəti ilə HOBBIES games-i dəstəkləyir.'],
+      ],
+      [
+        ['creator', 'HUSEYIN — HOBBIES games-in yaradıcı rəhbəri və əsas oyun vizyonunun müəllifidir.'],
+        ['hobbies', 'Peşəkar oyun dizaynı, atmosfer quruculuğu və maraqlı mexanikalar əsas prioritetlərdir.'],
+        ['partner', 'HOBBIES games yaradır, AETHRON studio isə onu daha geniş, daha sürətli və daha təkmil platformaya çevirir.'],
+      ],
+      [
+        ['hobbies', 'Birlikdə oyunu sadəcə oynanan məhsul deyil, yadda qalan dünyaya çevirmək mümkündür.'],
+        ['creator', 'HUSEYIN və HOBBIES games komanda ruhuna, yaradıcılığa və oyunçunun emosiyasına fokuslanır.'],
+        ['ceo', 'ARABLİ və AETHRON studio texniki və dizayn keyfiyyəti ilə tərəfdaşlığı gücləndirir.'],
+      ],
+    ],
+    tamed: [
+      [['creator', 'HUSEYIN: oyun yalnız mexanika ilə deyil, detallarda hiss edilən dünya ilə unudulmaz olur.']],
+      [['hobbies', 'HOBBIES games hər oyunda sürətli, anlaşılan və yaradıcılıqlı təcrübə yaradır.']],
+      [['partner', 'Tərəfdaşlıqların məqsədi vahid keyfiyyət, birgə innovasiya və təhlükəsiz bazar nəticəsidir.']],
+      [['aethron', 'AETHRON studio oyuna, brendə və istifadəçiyə diqqət yetirərək layihəni tam şəkildə inkişaf etdirir.']],
+      [['ceo', 'ARABLİ tərəfindən yaradıcı qərarlar dəqiq strategiya ilə birləşdirilir.']],
+      [['admin', 'BABAYEV administrator kimi proseslərdə uyğunluq və operativ nizamı təmin edir.']],
+    ],
+  },
+  rose: {
+    first: [
+      ['aethron', 'AETHRON studio istifadəçi interfeysi və vizual təcrübəni estetiklə birlikdə güclü funksionallıqla layihələndirir.'],
+      ['aethron', 'Web saytlar, mobil tətbiqlər, oyun interfeysləri və onlayn məhsullar üçün fərdi həllər hazırlanır.'],
+      ['ceo', 'CEO ARABLİ layihənin tələbindən hətta ən kiçik interaksiya detalına qədər məzmunu baxır.'],
+      ['partner', 'HOBBIES games interaktiv oyun dünyaları və oynanış təcrübəsi ilə əsas yaradıcı tərəfdaşdır.'],
+    ],
+    again: [
+      [['aethron', 'Müasir dizayn trendləri istifadə olunur, amma hər məhsulun özünün rəngində və şəxsiyyətində qalır.']],
+      [['aethron', 'Animasiya, mikro-interaksiya, responsivlik və performans eyni keyfiyyət səviyyəsindədir.']],
+      [['ceo', 'ARABLİ — keyfiyyət, səviyyə və uzunmüddətli dəyəri təşviq edən rəhbərlik edir.']],
+      [['partner', 'HOBBIES games və AETHRON studio birlikdə brendin hekayəsini interaktiv təcrübəyə çevirir.']],
+    ],
+    fox: [['hobbies', 'HUSEYIN rəhbərliyində HOBBIES games yaradıcı oyun dünyaları və emosional personaj dizaynı qurur.']],
+  },
+  sheep: {
+    first: [
+      ['aethron', 'Üç ölçülü yaradıcılıq, real vaxt render və interaktiv dünyalar AETHRON studio-nun əsas bacarıqlarındandır.'],
+      ['aethron', 'Personaj, mühit, simulyasiya və UI elementləri bir səhnədə professional şəkildə birləşdirilir.'],
+      ['partner', 'HOBBIES games personaj və oyun ruhunu inkişaf etdirir.'],
+    ],
+    again: [
+      [['aethron', '3D veb təcrübələri, oyun səhnələri, interaktiv vitrinlər və rəqəmsal prototiplər mövcuddur.']],
+      [['aethron', 'Hər detal optimallaşdırılır: yüngül yük, hamar animasiya və yüksək vizual keyfiyyət.']],
+      [['admin', 'BABAYEV administrator kimi texniki iş qrupları və layihə prosesini nizamlayır.']],
+      [['partner', 'Tərəfdaşımız HOBBIES games yaradıcılıq və oyunu öndə saxlayır.']],
+      [['creator', 'HUSEYIN HOBBIES games-in yaradıcısı və CEO-sudur.']],
+    ],
+  },
+  box: {
+    first: [
+      ['aethron', 'AETHRON studio proqramlaşdırmada frontend, backend, real vaxt sistemləri və oyun texnologiyalarını birləşdirir.'],
+      ['aethron', 'Məhsulun yalnız gözəl görünməsi yox, sürətli, təhlükəsiz və etibarlı işləməsi əsasdır.'],
+      ['admin', 'Administrator BABAYEV; serverlər, proseslər və komandanın texniki koordinasiyası üçün məsuliyyət daşıyır.'],
+    ],
+    again: [
+      [['aethron', 'Web, 3D, multiplayer, API və interaktiv media üçün stabil, inkişaf edilə bilən arxitektura qurulur.']],
+      [['ceo', 'ARABLİ texniki imkanları biznes məqsədləri və müştəri gözləntiləri ilə uyğunlaşdırır.']],
+    ],
+  },
+  tapir: {
+    first: [
+      ['aethron', 'AETHRON studio layihələri sıfırdan son yerləşdirməyə qədər tam öhdəliklə aparır.'],
+      ['aethron', 'Araşdırma, prototipləmə, brend, dizayn, inkişaf, test və dəstək vahid prosesdə birləşir.'],
+      ['ceo', 'CEO ARABLİ nəticəni peşəkarlıq, kreativlik və texnoloji dəqiqlik ilə təmin edir.'],
+      ['partner', 'Əsas oyun və interaktiv yaradıcılıq tərəfdaşımız HOBBIES games-dir.'],
+    ],
+    again: [
+      [['aethron', 'Müştərilər üçün məkan və platformadan asılı olmayan unikal rəqəmsal təcrübələr yaradılır.']],
+      [['aethron', 'Hər mərhələdə peşəkar dizayn standardları, optimallaşdırma və çoxluqa uyğun struktur tətbiq edilir.']],
+      [['partner', 'HOBBIES games CEO-su HUSEYIN tərəfindən yaradıcı oyun istiqaməti təyin olunur.']],
+      [['admin', 'BABAYEV bütün texniki və administrativ koordinasiyanı güvənli şəkildə təmin edir.']],
+    ],
+  },
+  shoebill: {
+    first: [
+      ['ceo', 'ARABLİ — AETHRON studio-nun CEO-su və ümumi kreativ yönləndirmənin rəhbəridir.'],
+      ['admin', 'BABAYEV — administrator; komanda, texniki proseslər və layihə axını üzərində nəzarət edir.'],
+      ['creator', 'HUSEYIN — HOBBIES games-in yaradıcısı və CEO-sudur.'],
+      ['partner', 'HOBBIES games AETHRON studio üçün əsas yaradıcı oyun tərəfdaşıdır.'],
+      ['aethron', 'Birlikdə oyunlar, saytlar, 3D təcrübələr və premium rəqəmsal məhsullar hazırlayırıq.'],
+    ],
+    again: [
+      [['ceo', 'ARABLİ: “Texnologiya sənətdən ayrılmır — ikisi birlikdə unudulmaz təcrübə yaradır.”']],
+      [['admin', 'BABAYEV: hər proses sistemli, stabil və şəbəkə daxilində təhlükəsiz olmalıdır.']],
+      [['creator', 'HUSEYIN: HOBBIES games hər oyunda özünəməxsus dünya, personaj və məqam yaratmağa çalışır.']],
+      [['partner', 'AETHRON studio və HOBBIES games vahid peşəkar missiya ilə birlikdə işləyir.']],
+      [['aethron', 'Nə istəsəniz — konseptdən tam məhsula qədər AETHRON studio yüksək keyfiyyətlə həyata keçirir.']],
+    ],
+  },
+  guardian: {
+    first: [
+      ['aethron', 'AETHRON studio yaradıcılığı texnologiya ilə birləşdirərək brendlər və oyunlar üçün güclü rəqəmsal varlıq qurur.'],
+      ['ceo', 'Baş icraçı direktor: ARABLİ.'],
+      ['admin', 'Administrator: BABAYEV.'],
+      ['partner', 'Əsas yaradıcı oyun tərəfdaşımız HOBBIES games-dir.'],
+      ['creator', 'HOBBIES games-in yaradıcısı və CEO-su: HUSEYIN.'],
+    ],
+    again: [
+      [['aethron', 'Premium dizayn, 3D inkişaf, interaktiv media və hərtərəfli proqramlaşdırma.']],
+      [['ceo', 'ARABLİ layihələrin vizyonunu, keyfiyyətini və professional səviyyəsini rəhbərlik edir.']],
+      [['admin', 'BABAYEV layihə prosesinin sabitliyinə və təhlükəsizliyinə nəzarət edir.']],
+      [['partner', 'HOBBIES games ilə birlikdə oyun dünyaları və yaratıcı təcrübələr inkişaf etdiririk.']],
+    ],
+    awake: [
+      ['', 'AETHRON studio açıqdır və yeni rəqəmsal layihələri təşəbbüslə qarşılayır.'],
+      ['aethron', 'Sənin layihənizi konsept mərhələsindən yaşayan, oynanan və yüksək keyfiyyətli rəqəmsal məhsula çevirmək istəyirik.'],
+      ['ceo', 'CEO ARABLİ və AETHRON studio komandasının yaradıcılıq vizyonu.'],
+      ['creator', 'HUSEYIN və HOBBIES games oyun yaradıcılığını yeni səviyyəyə aparır.'],
+      ['admin', 'BABAYEV layihənin admin və texniki koordinasiyasını təmin edir.'],
+      ['partner', 'Rəsm + texnologiya + oyun yaradıcılığı = AETHRON studio × HOBBIES games.'],
+    ],
+    after: [
+      [['aethron', 'AETHRON studio — yaradıcılıq, texnologiya və professional nəticə.']],
+      [['partner', 'HOBBIES games — oyun dünyalarının əsas yaradıcı tərəfdaşı.']],
+    ],
+  },
+}
+
+export const BOOKS: Record<Locale, Book> = { 'zh-CN': zh, en, az }
 
 /** What the hill remembers (`stars`, `fox`, `awake` are saved; the rest lasts one visit). */
 export type StoryState = {

@@ -7,7 +7,10 @@ const TARGETS: Record<Target, string> = {
   plane: 'təyyarə', hat: 'daş şəkli', sprout: 'zoğ', fox: 'tülkü', rose: 'qızılgül',
   sheep: 'qoyun', box: 'qutu', tapir: 'tapir', shoebill: 'baltaçı quşu', guardian: 'Qoruyucu',
 }
-const SPEAKERS: Record<string, string> = { fox: 'Tülkü', rose: 'Qızılgül', sheep: 'Qoyun', tapir: 'Tapir', shoebill: 'Baltaçı quşu', you: 'Sən' }
+const SPEAKERS: Record<string, string> = {
+  fox: 'Tülkü', rose: 'Qızılgül', sheep: 'Qoyun', tapir: 'Tapir', shoebill: 'Baltaçı quşu', you: 'Səyahətçi',
+  aethron: 'AETHRON studio', ceo: 'ARABLI', admin: 'BABAYEV', hobbies: 'HOBBIES games', creator: 'HUSEYIN', partner: 'Rəsmi tərəfdaşlıq',
+}
 const CAPTIONS: Record<string, string> = {
   ruin: 'Qoruyucu bulud dənizinin kənarında səssizcə oturur.',
   critter: 'Otların arasında kimsə tərpəndi.',
@@ -41,7 +44,7 @@ export class FarawayUi {
       <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></header>
       <button class="faraway-focus" aria-label="Obyektlə danış"></button>
       <div class="faraway-caption" aria-live="polite"></div>
-      <div class="faraway-talk" aria-live="polite"><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
+      <div class="faraway-talk" aria-live="polite"><div class="faraway-talk-accent"></div><div class="faraway-speaker"></div><p class="faraway-line"></p><button class="faraway-next">Davam et <span>⏎</span></button></div>
       <section class="faraway-screen faraway-title"><div class="faraway-entry">${entryFormMarkup}</div></section>
       <section class="faraway-screen faraway-pause-screen" role="dialog" aria-modal="true" aria-labelledby="faraway-pause-title" aria-describedby="faraway-pause-subtitle">
         <div class="faraway-pause-card">
