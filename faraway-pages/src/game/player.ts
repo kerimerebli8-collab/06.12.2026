@@ -32,6 +32,7 @@ export class Player {
   private bobAmp = 0
   private sprintBlend = 0
   private airTime = 0
+  private lyingPitch = 0
   private readonly move = new THREE.Vector3()
 
   constructor(physics: Physics, spawn: THREE.Vector3, yaw: number, pitch: number) {
@@ -84,7 +85,9 @@ export class Player {
     if (this.posture !== 'standing' && input.consume('jump')) {
       this.posture = 'standing'
     }
-    this.postureBlend += ((((this.posture === 'standing' ? 1 : this.posture === 'sitting' ? 0.58 : 0.28) - this.postureBlend) * (1 - Math.exp(-7 * dt))))
+    const postureTarget = this.posture === 'standing' ? 1 : this.posture === 'sitting' ? 0.58 : 0.28
+    this.postureBlend += (postureTarget - this.postureBlend) * (1 - Math.exp(-7 * dt))
+    this.lyingPitch += ((this.posture === 'lying' ? -0.38 : 0) - this.lyingPitch) * (1 - Math.exp(-6 * dt))
     const resting = this.posture !== 'standing'
     const idle = Math.hypot(input.move.x, input.move.y) < 0.05
     const sprint = !resting && input.held('sprint') && input.move.y > 0.2
@@ -175,6 +178,7 @@ export class Player {
     this.feet.set(pos.x, pos.y - P.halfHeight - P.radius, pos.z)
     const eyeHeight = P.eyeHeight * this.postureBlend
     camera.position.set(pos.x, this.feet.y + eyeHeight, pos.z)
+    if (this.posture === 'lying') camera.position.y = Math.min(camera.position.y, this.feet.y + 0.48)
     if (!reducedMotion) {
       const ph = this.bob * Math.PI
       camera.position.y += Math.abs(Math.sin(ph)) * 0.05 * this.bobAmp - 0.025 * this.bobAmp
@@ -182,7 +186,8 @@ export class Player {
       camera.position.x += Math.cos(this.yaw) * side
       camera.position.z -= Math.sin(this.yaw) * side
     }
-    camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ')
+    const restingPitch = this.pitch + this.lyingPitch
+    camera.rotation.set(restingPitch, this.yaw, 0, 'YXZ')
     const fov = CONFIG.camera.fov + (reducedMotion ? 0 : this.sprintBlend * 5)
     if (Math.abs(camera.fov - fov) > 0.01) {
       camera.fov = fov

@@ -246,23 +246,8 @@
 .faraway-music-play { width:38px; height:38px; border-radius:50%; background:linear-gradient(145deg,#efdba9,#cdb37a); color:#263b3e; box-shadow:0 6px 20px #d8c18426; font-size:13px; }
 .faraway-music-volume { width:75px; margin-left:auto; }
 .faraway-error { position:absolute; top:25%; left:10%; right:10%; padding:18px; background:#192b33ee; color:#fff; border-radius:12px; }
-.touch-sit,
-.touch-lie {
-  position: absolute;
-  right: calc(112px + var(--safe-r, 0px));
-  width: 58px;
-  height: 58px;
-  border: 1px solid #ffffff52;
-  border-radius: 50%;
-  background: #17233599;
-  color: #fff7e7;
-  backdrop-filter: blur(10px);
-  font: 700 11px 'Figtree', sans-serif;
-  letter-spacing: .02em;
-  touch-action: none;
-}
-.touch-sit { bottom: calc(96px + var(--safe-b, 0px)); }
-.touch-lie { bottom: calc(158px + var(--safe-b, 0px)); }
-.touch-sit.is-down,
-.touch-lie.is-down { background: #e5c88e; color: #263b3e; transform: scale(.94); }
+.faraway-hud-actions { display:flex; align-items:flex-start; gap:8px; }
+.faraway-posture { display:flex; flex-direction:column; align-items:flex-end; min-width:86px; padding:7px 10px; border:1px solid #ffffff31; border-radius:18px; background:#17233573; font-size:9px; letter-spacing:.12em; }
+.faraway-posture small { margin-top:3px; color:#dce9d4; font-size:8px; letter-spacing:.04em; }
+@media(pointer:coarse) { .faraway-posture { display:none; } }
 @media(max-width:600px){ .faraway-hud{inset:14px 14px auto}.faraway-title-card{padding:28px 20px}.faraway-controls{font-size:10px}.faraway-talk{bottom:16px;padding:17px 18px 14px}.faraway-line{min-height:70px}.faraway-focus{bottom:18%;} }

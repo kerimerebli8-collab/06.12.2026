@@ -50,7 +50,7 @@ export class FarawayUi {
           <div class="faraway-intro-brand"><span>HOBBIES</span><small>games</small></div>
         </div>
       </div>
-      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></header>
+      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-hud-actions"><div class="faraway-posture" aria-live="polite"><span>AYAQLA</span><small>C otur · Z uzan</small></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></div></header>
       <aside class="faraway-music" aria-label="Musiqi pleyeri">
         <button class="faraway-music-toggle" type="button" aria-label="Musiqi siyahısını aç">♫</button>
         <div class="faraway-music-panel">
@@ -87,7 +87,7 @@ export class FarawayUi {
           <div class="faraway-pause-hint"><kbd>ESC</kbd><span>oyuna qayıt</span></div>
         </div>
       </section>
-      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button class="touch-btn touch-jump" data-touch="jump">Tullan</button><button class="touch-btn touch-sprint" data-touch="dash">Sürət</button><button class="touch-btn touch-sit" data-touch="sit">Otur</button><button class="touch-btn touch-lie" data-touch="lie">Uzan</button></div>
+      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button class="touch-btn touch-jump" data-touch="jump">Tullan</button><button class="touch-btn touch-sprint" data-touch="dash">Sürət</button></div>
     `
     mountEntryAnimation(() => {
       this.onPlay()
@@ -104,6 +104,11 @@ export class FarawayUi {
   get name(): string { return this.root.querySelector<HTMLInputElement>('#faraway-name')!.value.trim().replace(/[{}\u0000-\u001f]/g, '').slice(0, 12) }
   setName(name: string): void { this.root.querySelector<HTMLInputElement>('#faraway-name')!.value = name }
   setProgress(count: number): void { this.root.querySelector('.faraway-stars')!.textContent = String(count) }
+  setPosture(posture: 'standing' | 'sitting' | 'lying'): void {
+    const el = this.root.querySelector<HTMLElement>('.faraway-posture')!
+    const labels = { standing: 'AYAQLA', sitting: 'OTURUR', lying: 'UZANIR' } as const
+    el.querySelector('span')!.textContent = labels[posture]
+  }
   setRoomStatus(status: 'idle' | 'connecting' | 'online' | 'full' | 'solo', count: number): void {
     const labels = {
       idle: 'Tək oyun',

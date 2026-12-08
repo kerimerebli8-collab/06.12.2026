@@ -99,6 +99,7 @@ async function boot(): Promise<void> {
       if (ui.talking) {
         if (input.consume('interact') || input.consume('jump') || input.consume('confirm')) ui.advanceTalk()
       } else if (input.consume('interact')) interact()
+      ui.setPosture(game.player.posture)
       ui.setFocus(game.mode === 'playing' && !ui.talking ? game.encounters.focus?.target ?? null : null)
       ui.frame(frameSeconds)
       loop.paused = game.mode === 'paused'
