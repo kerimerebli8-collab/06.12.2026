@@ -4,7 +4,7 @@
  *
  * Call `endFrame()` once per rendered frame after gameplay consumed edge-triggered presses.
  */
-export type Action = 'jump' | 'sprint' | 'dash' | 'pause' | 'confirm' | 'back' | 'interact' | 'note' | 'sit' | 'lie'
+export type Action = 'jump' | 'sprint' | 'dash' | 'pause' | 'confirm' | 'back' | 'interact' | 'note' | 'sit' | 'lie' | 'flip'
 export type InputMethod = 'keyboard' | 'gamepad' | 'touch'
 
 const KEY_BINDINGS: Record<Action, string[]> = {
@@ -18,12 +18,13 @@ const KEY_BINDINGS: Record<Action, string[]> = {
   interact: ['KeyE'],
   sit: ['KeyC'],
   lie: ['KeyZ'],
+  flip: ['KeyR'],
   // Opens the drawing pad (leave a note on the hill).
   note: ['KeyQ'],
 }
 const MOVE_KEYS = { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'] }
 // Standard gamepad mapping: A=0, B=1, X=2, Y=3, LB=4, RB=5, RT=7, Start=9, L3=10.
-const PAD_BINDINGS: Record<Action, number[]> = { jump: [0], sprint: [4, 10], dash: [5, 7], pause: [9], confirm: [0], back: [1], interact: [2, 3], note: [12], sit: [], lie: [] }
+const PAD_BINDINGS: Record<Action, number[]> = { jump: [0], sprint: [4, 10], dash: [5, 7], pause: [9], confirm: [0], back: [1], interact: [2, 3], note: [12], sit: [], lie: [], flip: [] }
 
 export class Input {
   /** Movement intent in [-1, 1]: x = strafe right, y = forward. */

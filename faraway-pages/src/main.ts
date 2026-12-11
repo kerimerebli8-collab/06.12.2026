@@ -12,6 +12,11 @@ import { Room } from './net/room'
 import { FarawayUi } from './ui/faraway'
 import { TouchControls } from './ui/touch'
 
+if ('serviceWorker' in navigator) {
+  void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+    .catch(error => console.error('Servis işçisi qeydiyyatdan keçə bilmədi:', error))
+}
+
 async function boot(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('#game')!
   const root = document.getElementById('ui')!
@@ -24,6 +29,7 @@ async function boot(): Promise<void> {
   const audio = new Audio()
   audio.setVolumes(save.data.musicVolume, save.data.sfxVolume, save.data.muted)
   const ui = new FarawayUi(root, () => start(), () => resume(), () => pause())
+  let pointerLockWasActive = false
   const room = new Room()
   room.onStatus = (status) => ui.setRoomStatus(status, room.count)
   ui.setRoomStatus(room.status, room.count)
@@ -45,8 +51,9 @@ async function boot(): Promise<void> {
 
   let loop: GameLoop
   function start(): void {
-    const name = ui.name
+    const name = ui.name || save.data.name || 'Səyahətçi'
     if (name !== save.data.name) save.update({ name })
+    ui.setName(name)
     audio.unlock()
     game.start()
     game.frozen = true
@@ -96,6 +103,7 @@ async function boot(): Promise<void> {
         if (game.mode === 'playing') pause()
         else if (game.mode === 'paused') resume()
       }
+      if (input.consume('flip')) ui.toggleScreenFlip()
       if (ui.talking) {
         if (input.consume('interact') || input.consume('jump') || input.consume('confirm')) ui.advanceTalk()
       } else if (input.consume('interact')) interact()
@@ -114,7 +122,14 @@ async function boot(): Promise<void> {
   loop.start()
   canvas.addEventListener('click', () => { if (game.mode === 'playing' && !ui.talking) input.lockPointer() })
   document.addEventListener('pointerlockchange', () => {
-    if (!document.pointerLockElement && game.mode === 'playing' && input.method === 'keyboard' && !ui.talking) pause()
+    if (document.pointerLockElement === canvas) {
+      pointerLockWasActive = true
+      return
+    }
+    if (pointerLockWasActive) {
+      pointerLockWasActive = false
+      if (game.mode === 'playing' && input.method === 'keyboard' && !ui.talking) pause()
+    }
   })
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
   window.addEventListener('game:pause', pause)

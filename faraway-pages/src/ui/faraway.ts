@@ -28,6 +28,11 @@ const MUSIC_TRACKS = [
   { title: 'One Dance', artist: 'Drake ft. Wizkid & Kyla', file: 'music/drake-one-dance.mp3' },
 ] as const
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
+
 export class FarawayUi {
   private readonly root: HTMLElement
   private mode: 'boot' | 'title' | 'hud' | 'pause' = 'boot'
@@ -38,6 +43,7 @@ export class FarawayUi {
   private musicPlayer: HTMLAudioElement | null = null
   private musicVolume = 0.65
   private musicFadeTimer = 0
+  private installPrompt: BeforeInstallPromptEvent | null = null
   talking = false
 
   constructor(root: HTMLElement, private readonly onPlay: () => void, private readonly onResume: () => void, private readonly onPause: () => void) {
@@ -53,7 +59,7 @@ export class FarawayUi {
           <div class="faraway-intro-brand"><span>HOBBIES</span><small>games</small></div>
         </div>
       </div>
-      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-hud-actions"><div class="faraway-posture" aria-live="polite"><span>AYAQLA</span><small>C otur · Z uzan</small></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></div></header>
+      <header class="faraway-hud" aria-live="polite"><div><div class="faraway-brand">FARAWAY</div><div class="faraway-online">Tək oyun</div></div><div class="faraway-hud-actions"><div class="faraway-posture" aria-live="polite"><span>AYAQLA</span><small>C otur · Z uzan · R çevir</small></div><div class="faraway-progress"><span class="faraway-stars">0</span><span> / 10 ulduz</span></div><button class="faraway-flip-trigger" type="button" aria-label="Ekranı tərsinə çevir" aria-pressed="false">↻</button><button class="faraway-pause-trigger" aria-label="Fasilə">Ⅱ</button></div></header>
       <aside class="faraway-music" aria-label="Musiqi pleyeri">
         <button class="faraway-music-toggle" type="button" aria-label="Musiqi siyahısını aç">♫</button>
         <div class="faraway-music-panel">
@@ -97,7 +103,11 @@ export class FarawayUi {
         </div>
         <button class="faraway-next">Davam et <span>⏎</span></button>
       </div>
-      <section class="faraway-screen faraway-title"><div class="faraway-entry">${entryFormMarkup}</div></section>
+      <section class="faraway-screen faraway-title"><div class="faraway-entry">
+        <div class="faraway-mobile-welcome"><p>AETHRON STUDIO × HOBBIES GAMES</p><h1>FARAWAY</h1><span>Buludların üstündə sakit bir səyahət.</span></div>
+        ${entryFormMarkup}
+        <button class="faraway-mobile-start" type="button">Oyuna başla <span>→</span></button>
+      </div></section>
       <section class="faraway-screen faraway-pause-screen" role="dialog" aria-modal="true" aria-labelledby="faraway-pause-title" aria-describedby="faraway-pause-subtitle">
         <div class="faraway-pause-card">
           <div class="faraway-pause-mark" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -105,11 +115,13 @@ export class FarawayUi {
           <h2 id="faraway-pause-title">Fasilə</h2>
           <p class="faraway-pause-subtitle" id="faraway-pause-subtitle">Bulud dənizi səni gözləyir.</p>
           <button class="faraway-continue"><span>Oyuna qayıt</span><span aria-hidden="true">→</span></button>
+          <button class="faraway-install-button" type="button" hidden><span>Tətbiqi yüklə</span><span aria-hidden="true">↓</span></button>
+          <p class="faraway-install-status" aria-live="polite"></p>
           <button class="faraway-title-button">Başlanğıca qayıt</button>
           <div class="faraway-pause-hint"><kbd>ESC</kbd><span>oyuna qayıt</span></div>
         </div>
       </section>
-      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button class="touch-btn touch-jump" data-touch="jump">Tullan</button><button class="touch-btn touch-sprint" data-touch="dash">Sürət</button></div>
+      <div class="touch" aria-hidden="true"><div class="touch-stick"><i></i></div><button class="touch-btn touch-jump" data-touch="jump">Tullan</button><button class="touch-btn touch-sprint" data-touch="sprint">Qaç</button></div>
     `
     mountEntryAnimation(() => {
       this.onPlay()
@@ -119,14 +131,36 @@ export class FarawayUi {
     this.root.querySelector('.faraway-continue')!.addEventListener('click', () => this.onResume())
     this.root.querySelector('.faraway-title-button')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-title')))
     this.root.querySelector('.faraway-pause-trigger')!.addEventListener('click', () => this.onPause())
+    this.root.querySelector<HTMLButtonElement>('.faraway-flip-trigger')!.addEventListener('click', () => {
+      this.toggleScreenFlip()
+    })
     this.root.querySelector('.faraway-next')!.addEventListener('click', () => this.advanceTalk())
     this.root.querySelector('.faraway-focus')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-interact')))
+    this.root.querySelector<HTMLButtonElement>('.faraway-install-button')!.addEventListener('click', () => void this.installApp())
+    window.addEventListener('keydown', event => {
+      if (event.code === 'Escape') this.showInstallButton()
+    })
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault()
+      this.installPrompt = event as BeforeInstallPromptEvent
+    })
+    window.addEventListener('appinstalled', () => {
+      this.installPrompt = null
+      this.root.querySelector<HTMLButtonElement>('.faraway-install-button')!.hidden = true
+      this.root.querySelector<HTMLElement>('.faraway-install-status')!.textContent = 'Tətbiq quraşdırıldı.'
+    })
     this.setupMusic()
   }
 
   get name(): string { return this.root.querySelector<HTMLInputElement>('#faraway-name')!.value.trim().replace(/[{}\u0000-\u001f]/g, '').slice(0, 12) }
   setName(name: string): void { this.root.querySelector<HTMLInputElement>('#faraway-name')!.value = name }
   setProgress(count: number): void { this.root.querySelector('.faraway-stars')!.textContent = String(count) }
+  toggleScreenFlip(): void {
+    const flipped = document.body.classList.toggle('faraway-screen-flipped')
+    const button = this.root.querySelector<HTMLButtonElement>('.faraway-flip-trigger')!
+    button.setAttribute('aria-pressed', String(flipped))
+    button.setAttribute('aria-label', flipped ? 'Ekranı düz vəziyyətə qaytar' : 'Ekranı tərsinə çevir')
+  }
   setPosture(posture: 'standing' | 'sitting' | 'lying'): void {
     const el = this.root.querySelector<HTMLElement>('.faraway-posture')!
     const labels = { standing: 'AYAQLA', sitting: 'OTURUR', lying: 'UZANIR' } as const
@@ -180,11 +214,44 @@ export class FarawayUi {
     this.toggleScreens()
     this.root.querySelector<HTMLButtonElement>('.faraway-continue')!.focus({ preventScroll: true })
   }
+  private showInstallButton(): void {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches
+      || (navigator as Navigator & { standalone?: boolean }).standalone === true
+    if (standalone) return
+    this.root.querySelector<HTMLButtonElement>('.faraway-install-button')!.hidden = false
+  }
+  private async installApp(): Promise<void> {
+    const button = this.root.querySelector<HTMLButtonElement>('.faraway-install-button')!
+    const status = this.root.querySelector<HTMLElement>('.faraway-install-status')!
+    if (!this.installPrompt) {
+      status.textContent = 'Brauzerin menyusundan “Tətbiqi yüklə” seçimini istifadə et.'
+      return
+    }
+    button.disabled = true
+    status.textContent = 'Quraşdırma sorğusu açılır...'
+    try {
+      await this.installPrompt.prompt()
+      const choice = await this.installPrompt.userChoice
+      this.installPrompt = null
+      if (choice.outcome === 'accepted') {
+        status.textContent = 'Tətbiq quraşdırılır...'
+        button.hidden = true
+      } else {
+        status.textContent = 'Quraşdırma ləğv edildi.'
+        button.disabled = false
+      }
+    } catch (error) {
+      console.error('Tətbiq quraşdırıla bilmədi:', error)
+      status.textContent = 'Quraşdırma açıla bilmədi. Brauzerin menyusundan “Tətbiqi yüklə” seç.'
+      button.disabled = false
+    }
+  }
   private toggleScreens(): void {
     this.root.querySelector('.faraway-title')!.classList.toggle('is-visible', this.mode === 'title')
     this.root.querySelector('.faraway-pause-screen')!.classList.toggle('is-visible', this.mode === 'pause')
     this.root.querySelector('.faraway-hud')!.classList.toggle('is-visible', this.mode === 'hud' || this.mode === 'pause')
     this.root.querySelector('.faraway-music')!.classList.toggle('is-visible', this.mode === 'hud' || this.mode === 'pause')
+    this.root.querySelector('.touch')!.classList.toggle('is-visible', this.mode === 'hud' && !this.talking)
     this.root.querySelector('.faraway-focus')!.classList.remove('is-visible')
   }
   setFocus(target: Target | null): void {
@@ -199,6 +266,7 @@ export class FarawayUi {
     this.talking = true
     this.root.querySelector('.faraway-talk')!.classList.add('is-visible')
     this.root.querySelector('.faraway-rose-links')!.classList.toggle('is-visible', target === 'rose')
+    this.root.querySelector('.touch')!.classList.remove('is-visible')
     this.showLine()
     this.setFocus(null)
   }
@@ -209,6 +277,7 @@ export class FarawayUi {
       this.talking = false
       this.root.querySelector('.faraway-talk')!.classList.remove('is-visible')
       this.root.querySelector('.faraway-rose-links')!.classList.remove('is-visible')
+      this.root.querySelector('.touch')!.classList.toggle('is-visible', this.mode === 'hud')
       this.doneTalk()
       return
     }

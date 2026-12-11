@@ -71,6 +71,7 @@ body {
   height: 100%;
   display: block;
   outline: none;
+  touch-action: none;
 }
 #ui {
   position: fixed;
@@ -570,9 +571,13 @@ body.has-touch .hud-pause {
 
 /* ─── Touch controls ──────────────────────────────────────────────────────── */
 .touch {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
   display: none;
+  pointer-events: none;
 }
-body.has-touch .touch {
+body.has-touch .touch.is-visible {
   display: block;
 }
 .touch-stick {
@@ -614,6 +619,9 @@ body.has-touch .touch {
   font-size: 15px;
   letter-spacing: 0.1em;
   touch-action: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .touch-btn.is-down {
   background: rgba(255, 255, 255, 0.4);

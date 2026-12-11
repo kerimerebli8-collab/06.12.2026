@@ -6,6 +6,7 @@ const checkboxEl = document.querySelector('.form-container .form-row input[type=
 const nameEl = document.querySelector('.form-container .form-row input[name="name"]');
 const emailEl = document.querySelector('.form-container .form-row input[name="email"]');
 const submitBtn = document.querySelector('.form-container .form-row input[type="submit"]');
+const mobileStart = document.querySelector('.faraway-mobile-start');
 
 const sprayer = document.querySelector('.sprayer');
 const sprayHandContainer = document.querySelector('.spray-hand-container');
@@ -139,6 +140,7 @@ submitBtn.addEventListener('click', (event) => {
                 ease: 'none',
             }
         })
+
         gsap.to(".form-row", {
             delay: .4,
             duration: .1,
@@ -147,6 +149,8 @@ submitBtn.addEventListener('click', (event) => {
         })
     }
 })
+
+mobileStart?.addEventListener('click', () => onPlay());
 
 
 function layoutPreparation() {
