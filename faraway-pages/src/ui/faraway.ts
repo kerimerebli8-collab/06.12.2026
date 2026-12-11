@@ -137,9 +137,6 @@ export class FarawayUi {
     this.root.querySelector('.faraway-next')!.addEventListener('click', () => this.advanceTalk())
     this.root.querySelector('.faraway-focus')!.addEventListener('click', () => this.root.dispatchEvent(new CustomEvent('faraway-interact')))
     this.root.querySelector<HTMLButtonElement>('.faraway-install-button')!.addEventListener('click', () => void this.installApp())
-    window.addEventListener('keydown', event => {
-      if (event.code === 'Escape') this.showInstallButton()
-    })
     window.addEventListener('beforeinstallprompt', event => {
       event.preventDefault()
       this.installPrompt = event as BeforeInstallPromptEvent
@@ -212,6 +209,7 @@ export class FarawayUi {
   showPause(): void {
     this.mode = 'pause'
     this.toggleScreens()
+    this.showInstallButton()
     this.root.querySelector<HTMLButtonElement>('.faraway-continue')!.focus({ preventScroll: true })
   }
   private showInstallButton(): void {

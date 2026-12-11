@@ -77,6 +77,11 @@ try {
   await page.waitForSelector('.faraway-pause-screen.is-visible')
   await page.waitForSelector('.faraway-install-button:not([hidden])')
   if (!(await page.locator('.faraway-install-button').isVisible())) throw new Error('Install button did not appear after Escape')
+  const installBounds = await page.locator('.faraway-install-button').boundingBox()
+  const installPauseBounds = await page.locator('.faraway-pause-card').boundingBox()
+  if (!installBounds || !installPauseBounds || installBounds.y < installPauseBounds.y || installBounds.y + installBounds.height > installPauseBounds.y + installPauseBounds.height) {
+    throw new Error('Install button is outside the visible pause card')
+  }
   await page.waitForTimeout(500)
   const pauseBounds = await page.locator('.faraway-pause-card').boundingBox()
   if (!pauseBounds) throw new Error('Faraway pause card is missing')
